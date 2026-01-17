@@ -1,0 +1,415 @@
+/* =========================
+   Reset simple
+   ========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #151829 0, #05060A 55%);
+    color: #F5F5F5;
+}
+
+/* =========================
+   Header + Navigation
+   ========================= */
+
+header {
+    background: rgba(5, 6, 10, 0.95);
+    border-bottom: 1px solid #262938;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.logo span {
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #FF4655;
+    font-size: 16px;
+}
+
+.logo small {
+    color: #A0A0A0;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+nav a {
+    color: #A0A0A0;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #FF4655;
+    transition: width 0.2s ease-out;
+}
+
+nav a:hover {
+    color: #F5F5F5;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   Layout général
+   ========================= */
+
+.main-container {
+    max-width: 1100px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+}
+
+/* =========================
+   Section Hero (Accueil)
+   ========================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-text h1 span {
+    color: #FF4655;
+}
+
+.hero-text p {
+    color: #A0A0A0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.hero-tags {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    border: 1px solid #262938;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #A0A0A0;
+}
+
+.hero-cta {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FF4655, #ff6b7a);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #262938;
+    color: #F5F5F5;
+}
+
+.btn-secondary:hover {
+    border-color: #FF4655;
+}
+
+.hero-image {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #262938;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   Sections + Cards
+   ========================= */
+
+.section-title {
+    font-size: 22px;
+    margin: 30px 0 10px;
+}
+
+.section-subtitle {
+    color: #A0A0A0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #0b0d14, #10121A);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #262938;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255, 70, 85, 0.12), transparent 55%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.card p {
+    margin: 0;
+    color: #A0A0A0;
+    font-size: 14px;
+}
+
+/* Images dans les cartes */
+
+.card-image {
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 1px solid #202334;
+}
+
+.card-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   Page Histoire
+   ========================= */
+
+.lore-block {
+    background: linear-gradient(135deg, #10121A, #15182A);
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #262938;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.lore-block::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at top, rgba(255, 70, 85, 0.18), transparent 60%);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.lore-block h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.lore-block p {
+    color: #A0A0A0;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.lore-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.lore-image {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #262938;
+}
+
+.lore-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   Page Agents
+   ========================= */
+
+.agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.agent-role {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff6b7a;
+    margin-bottom: 4px;
+}
+
+.agent-abilities {
+    margin-top: 8px;
+    padding-left: 18px;
+    color: #A0A0A0;
+    font-size: 13px;
+}
+
+/* =========================
+   Page Ranks
+   ========================= */
+
+.rank-card img {
+    height: 150px;
+    object-fit: contain;
+}
+
+/* =========================
+   Quiz
+   ========================= */
+
+.quiz-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #0b0d14, #10121A);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #262938;
+}
+
+.quiz-question {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.quiz-options button {
+    background: #15182A;
+    border-radius: 10px;
+    border: 1px solid #262938;
+    padding: 8px 12px;
+    color: #F5F5F5;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.quiz-options button:hover {
+    border-color: #FF4655;
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+footer {
+    border-top: 1px solid #262938;
+    padding: 15px 0;
+    text-align: center;
+    color: #A0A0A0;
+    font-size: 12px;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .lore-columns {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+}

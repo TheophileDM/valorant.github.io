@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Valorant – Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <span>VALORANT</span>
+            <small>Fan Hub</small>
+        </div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="histoire.html">Histoire</a>
+            <a href="agents.html">Agents</a>
+            <a href="ranks.html">Ranks</a>
+            <a href="quiz.html">Quiz</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <section>
+        <h2 class="section-title">Quiz Valorant</h2>
+        <p class="section-subtitle">
+            Réponds aux questions et découvre ton score final.
+        </p>
+
+        <div class="quiz-card">
+            <div id="quiz-container"></div>
+            <p id="quiz-score" style="margin-top: 10px; color: #ff6b7a;"></p>
+            <button class="btn-secondary" onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Quiz fan-made, non officiel.
+</footer>
+
+<script>
+const questions = [
+    {
+        question: "Quel agent utilise des couteaux comme ultime ?",
+        options: ["Jett", "Sage", "Brimstone", "Harbor"],
+        answer: "Jett"
+    },
+    {
+        question: "Quel rôle joue Killjoy ?",
+        options: ["Duelliste", "Sentinelle", "Initiateur", "Contrôleur"],
+        answer: "Sentinelle"
+    },
+    {
+        question: "Quel agent peut poser ou désamorcer la Spike avec Wingman ?",
+        options: ["Gekko", "Fade", "Skye", "Phoenix"],
+        answer: "Gekko"
+    },
+    {
+        question: "Quel événement a déclenché l’apparition des Radiants ?",
+        options: ["Le First Light", "Le Second Dawn", "La Grande Fracture", "Le Radianite Burst"],
+        answer: "Le First Light"
+    },
+    {
+        question: "Quel agent peut ressusciter un allié ?",
+        options: ["Sage", "Reyna", "Deadlock", "Neon"],
+        answer: "Sage"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function renderQuestion() {
+    const container = document.getElementById("quiz-container");
+    const q = questions[currentQuestion];
+
+    container.innerHTML = `
+        <div class="quiz-question"><strong>Question ${currentQuestion + 1} / ${questions.length}</strong><br>${q.question}</div>
+        <div class="quiz-options">
+            ${q.options.map(opt => `<button onclick="selectAnswer('${opt}')">${opt}</button>`).join("")}
+        </div>
+    `;
+}
+
+function selectAnswer(option) {
+    const q = questions[currentQuestion];
+    if (option === q.answer) {
+        score++;
+    }
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        renderQuestion();
+    } else {
+        endQuiz();
+    }
+}
+
+function endQuiz() {
+    const container = document.getElementById("quiz-container");
+    const scoreText = document.getElementById("quiz-score");
+    container.innerHTML = "<p>Quiz terminé !</p>";
+    scoreText.textContent = `Tu as obtenu ${score} / ${questions.length}.`;
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    document.getElementById("quiz-score").textContent = "";
+    renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
